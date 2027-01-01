@@ -61,5 +61,9 @@ spec:
           directory: dist/client
           binding: ASSETS
           notFoundHandling: none
+        workloadIdentity:
+          binding:
+            allowedActions:
+              - 'auth:GetOperatorById'
       readinessProof:
         path: /
