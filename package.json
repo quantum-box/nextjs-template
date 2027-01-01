@@ -6,6 +6,7 @@
   "main": "vinext/server/app-router-entry",
   "scripts": {
     "dev": "vinext dev",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "build": "vinext build",
     "start": "vinext start",
     "deploy": "wrangler deploy"
