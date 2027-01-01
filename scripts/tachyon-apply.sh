@@ -47,11 +47,6 @@ if [[ -z "${REPOSITORY_OWNER}" || -z "${REPOSITORY_NAME}" || "${REPOSITORY_NAME}
   exit 1
 fi
 
-if ! command -v "${TACHYON_BIN}" >/dev/null 2>&1; then
-  echo "tachyon CLI was not found; set TACHYON_BIN to its executable path." >&2
-  exit 1
-fi
-
 rendered_manifest="$(mktemp)"
 trap 'rm -f "${rendered_manifest}"' EXIT
 
@@ -65,6 +60,16 @@ sed -n \
   -e "s|__DEFAULT_BRANCH__|${DEFAULT_BRANCH}|g" \
   -e p \
   "${TEMPLATE_PATH}" >"${rendered_manifest}"
+
+if [[ "$#" == 1 && "$1" == "--print-manifest" ]]; then
+  cat "${rendered_manifest}"
+  exit 0
+fi
+
+if ! command -v "${TACHYON_BIN}" >/dev/null 2>&1; then
+  echo "tachyon CLI was not found; set TACHYON_BIN to its executable path." >&2
+  exit 1
+fi
 
 echo "Applying Cloud App ${APP_NAME} from ${REPOSITORY_OWNER}/${REPOSITORY_NAME} to ${TENANT_ID}."
 "${TACHYON_BIN}" compute apps apply \

@@ -2,6 +2,7 @@ node_modules
 .next
 .vinext
 .wrangler
+wrangler.json
 dist
 .env*
 !.env.example

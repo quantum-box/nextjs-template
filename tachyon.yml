@@ -19,6 +19,15 @@ spec:
         command: npm run build
         nodeVersion: '22'
         runnerBackend: kubernetes_kata
+      worker:
+        generateConfig: true
+        main: vinext/server/app-router-entry
+        compatibilityDate: '2026-06-22'
+        compatibilityFlags: [nodejs_compat, global_fetch_strictly_public]
+        assets:
+          directory: dist/client
+          binding: ASSETS
+          notFoundHandling: none
       readinessProof:
         path: /
 ---
@@ -43,5 +52,14 @@ spec:
         command: npm run build
         nodeVersion: '22'
         runnerBackend: kubernetes_kata
+      worker:
+        generateConfig: true
+        main: vinext/server/app-router-entry
+        compatibilityDate: '2026-06-22'
+        compatibilityFlags: [nodejs_compat, global_fetch_strictly_public]
+        assets:
+          directory: dist/client
+          binding: ASSETS
+          notFoundHandling: none
       readinessProof:
         path: /
